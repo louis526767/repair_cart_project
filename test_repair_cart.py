@@ -44,3 +44,9 @@ check_test_result(
     expected_remaining_item_name,
     remove_item_test_name
 )
+
+empty_cart = []
+empty_cart_test_name = "空的測試購物車"
+actual_price = calculate_total_price(empty_cart)
+expected_price = 0
+check_test_result(actual_price, expected_price, empty_cart_test_name)

@@ -43,7 +43,7 @@ def test_empty_cart_total_price():
     expected_price = 0
     assert actual_price == expected_price
 
-def test_review():
+def test_total_price_with_free_item():
     review = [
         {"item_name": "機油",
          "price": 450},

@@ -1,3 +1,26 @@
+repair_cart = [
+    {"item_name": "輪胎", "price": 1000},
+    {"item_name": "煞車皮", "price": 600},
+    {"item_name": "機油", "price": 450},
+    {"item_name": "機油", "price": 650}
+]
+
+while True:
+    search_name = input("請輸入要搜尋的維修項目：").strip()
+    if search_name == "":
+        print("請重新輸入，內容不得為空白")
+        continue
+    break
+found = False
+for repair_item in repair_cart:
+    if search_name in repair_item["item_name"]:
+        found = True
+        print(repair_item["item_name"], repair_item["price"])
+if found == False:
+    print("找不到項目")
+
+
+
 def culculate_total_price(repair_cart):
     total_price = 0
     for item_price in repair_cart:

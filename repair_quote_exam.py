@@ -1,3 +1,5 @@
+import json
+
 # repair_cart = [
 #     {"item_name": "輪胎", "price": 1000},
 #     {"item_name": "煞車皮", "price": 600},
@@ -103,15 +105,31 @@ repair_cart = [
 # total_repair_cart_price = culculate_total_price(repair_cart)
 # print("總金額：", total_repair_cart_price)
 
-prices = [600, 450, 1000]
-sorted_prices = sorted(prices, reverse=True)
-print(sorted_prices)
-print(prices)
-
-
 def get_repair_price(repair_item):
     return repair_item["price"]
 
 sorted_cart = sorted(repair_cart, key=get_repair_price, reverse=False)
 for repair_item in sorted_cart:
     print(repair_item["item_name"], repair_item["price"])
+
+
+
+# with open("repair_note.txt", "w", encoding="utf-8") as note_file:
+#     note_file.write("機油 450")
+
+with open("repair_note.txt", "r", encoding="utf-8") as note_file:
+    note_text = note_file.read()
+print(note_text)
+
+# with open("repair_cart.json", "w", encoding="utf-8") as cart_file:
+#     json.dump(repair_cart, cart_file, ensure_ascii=False, indent=4)
+
+with open("repair_cart.json", "r", encoding="utf-8") as cart_file:
+    loaded_cart = json.load(cart_file)
+print(loaded_cart)
+print(type(loaded_cart))
+
+total_price = 0
+for repair_item in loaded_cart:
+    total_price += repair_item["price"]
+print(total_price)

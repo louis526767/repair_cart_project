@@ -141,7 +141,11 @@ def load_repair_cart(file_name):
 
 reloaded_cart = load_repair_cart("saved_cart_test.json")
 assert reloaded_cart == repair_cart
-print(reloaded_cart)
+reloaded_cart[0]["price"] = 1200
+save_repair_cart("saved_cart_test.json", reloaded_cart)
+verified_cart = load_repair_cart("saved_cart_test.json")
+assert verified_cart[0]["price"] == 1200
+print(reloaded_cart[0]["price"])
 print(type(reloaded_cart))
 
 total_price = 0

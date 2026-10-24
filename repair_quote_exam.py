@@ -117,9 +117,9 @@ def get_repair_price(repair_item):
 # with open("repair_note.txt", "w", encoding="utf-8") as note_file:
 #     note_file.write("機油 450")
 
-with open("repair_note.txt", "r", encoding="utf-8") as note_file:
-    note_text = note_file.read()
-print(note_text)
+# with open("repair_note.txt", "r", encoding="utf-8") as note_file:
+#     note_text = note_file.read()
+# print(note_text)
 
 def save_repair_cart(file_name, repair_cart):
     with open(file_name, "w", encoding="utf-8") as cart_file:
@@ -143,12 +143,41 @@ reloaded_cart = load_repair_cart("saved_cart_test.json")
 # assert reloaded_cart == repair_cart
 # reloaded_cart[0]["price"] = 1200
 # save_repair_cart("saved_cart_test.json", reloaded_cart)
-verified_cart = load_repair_cart("saved_cart_test.json")
-assert verified_cart[0]["price"] == 1200
-print(reloaded_cart[0]["price"])
-print(type(reloaded_cart))
+# verified_cart = load_repair_cart("saved_cart_test.json")
+# assert verified_cart[0]["price"] == 1200
+# print(reloaded_cart[0]["price"])
+# print(type(reloaded_cart))
 
-total_price = 0
-for repair_item in reloaded_cart:
-    total_price += repair_item["price"]
-print(total_price)
+if len(reloaded_cart) == 0:
+    print("目前沒有維修項目可更改")
+else:
+    for index, repair_item in enumerate(reloaded_cart, start=1):
+        print(index, repair_item["item_name"], repair_item["price"])
+
+    while True:
+        try:
+            update_choice = int(input("請選擇編號"))
+            if 1 <= update_choice <= len(reloaded_cart):
+                break
+            else:
+                print("請輸入正確編號")
+        except ValueError:
+            print("請輸入數字")
+
+    while True:
+        try:
+            new_price = int(input("請輸入價格"))
+            if new_price >= 0:
+                reloaded_cart[update_choice - 1]["price"] = new_price
+                break
+            else:
+                print("價格不能小於0")
+        except ValueError:
+            print("請輸入數字")
+
+    save_repair_cart("saved_cart_test.json", reloaded_cart)
+
+    total_price = 0
+    for repair_item in reloaded_cart:
+        total_price += repair_item["price"]
+    print(total_price)

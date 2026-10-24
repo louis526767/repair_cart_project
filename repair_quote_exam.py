@@ -124,15 +124,20 @@ print(note_text)
 # with open("repair_cart.json", "w", encoding="utf-8") as cart_file:
 #     json.dump(repair_cart, cart_file, ensure_ascii=False, indent=4)
 
-try:
-    with open("repair_cart.json", "r", encoding="utf-8") as cart_file:
-        loaded_cart = json.load(cart_file)
-except FileNotFoundError:
-    loaded_cart = []
-    print("找不到檔案")
-except json.JSONDecodeError:
-    print("JSON 格式錯誤，請檢查資料檔")
-    raise
+def load_repair_cart(file_name):
+    try:
+        with open(file_name, "r", encoding="utf-8") as cart_file:
+            loaded_cart = json.load(cart_file)
+    except FileNotFoundError:
+        loaded_cart = []
+        print("找不到檔案")
+    except json.JSONDecodeError:
+        print("JSON 格式錯誤，請檢查資料檔")
+        raise
+    return loaded_cart
+
+loaded_cart = load_repair_cart("repair_cart.json")
+
 print(loaded_cart)
 print(type(loaded_cart))
 

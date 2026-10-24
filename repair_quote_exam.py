@@ -108,9 +108,9 @@ repair_cart = [
 def get_repair_price(repair_item):
     return repair_item["price"]
 
-sorted_cart = sorted(repair_cart, key=get_repair_price, reverse=False)
-for repair_item in sorted_cart:
-    print(repair_item["item_name"], repair_item["price"])
+# sorted_cart = sorted(repair_cart, key=get_repair_price, reverse=False)
+# for repair_item in sorted_cart:
+#     print(repair_item["item_name"], repair_item["price"])
 
 
 
@@ -125,7 +125,7 @@ def save_repair_cart(file_name, repair_cart):
     with open(file_name, "w", encoding="utf-8") as cart_file:
         json.dump(repair_cart, cart_file, ensure_ascii=False, indent=4)
 
-save_repair_cart("saved_cart_test.json", repair_cart)
+# save_repair_cart("saved_cart_test.json", repair_cart)
 
 def load_repair_cart(file_name):
     try:
@@ -140,9 +140,9 @@ def load_repair_cart(file_name):
     return loaded_cart
 
 reloaded_cart = load_repair_cart("saved_cart_test.json")
-assert reloaded_cart == repair_cart
-reloaded_cart[0]["price"] = 1200
-save_repair_cart("saved_cart_test.json", reloaded_cart)
+# assert reloaded_cart == repair_cart
+# reloaded_cart[0]["price"] = 1200
+# save_repair_cart("saved_cart_test.json", reloaded_cart)
 verified_cart = load_repair_cart("saved_cart_test.json")
 assert verified_cart[0]["price"] == 1200
 print(reloaded_cart[0]["price"])

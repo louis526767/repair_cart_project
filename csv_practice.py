@@ -11,7 +11,11 @@ with open("repair_items_practice.csv", "r", encoding="utf-8", newline="") as csv
     next(reader, None)
     total_price = 0
     for row in reader:
-        price = int(row[1])
+        try:
+            price = int(row[1])
+        except ValueError:
+            print("價格格式錯誤", row[1])
+            raise
         print(price)
         total_price += price
     print(total_price)

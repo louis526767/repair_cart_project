@@ -3,6 +3,16 @@ class RepairOrder:
         self.order_id = order_id
         self.plate = plate
         self.status = "處理中"
+        self.items = []
 
     def complete(self):
-	    self.status = "已完成"
+        self.status = "已完成"
+
+    def add_item(self, item_name, price):
+        self.items.append({"item_name": item_name, "price": price})
+
+    def calculate_total(self):
+        total_price = 0
+        for item in self.items:
+            total_price += item["price"]
+        return total_price

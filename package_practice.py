@@ -21,3 +21,13 @@ second_order = RepairOrder("R002", "ABC-456")
 second_order.complete()
 print(first_order.status)
 print(second_order.status)
+
+first_order.add_item("機油", 450)
+first_order.add_item("空氣濾芯", 350)
+print(first_order.items)
+print(second_order.items)
+
+first_order_price = first_order.calculate_total()
+print(first_order_price)
+second_order_price = second_order.calculate_total()
+print(second_order_price)

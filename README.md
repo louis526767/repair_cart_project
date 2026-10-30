@@ -20,6 +20,7 @@ python3 repair_cart.py
 ## 測試方法
 
 請先完成安裝Python，以及安裝requirements.txt的套件，並啟用環境。
+測試涵蓋購物車、JSON 讀寫、CSV 加總與工單類別。
 
 ```bash
 python3 -m pytest

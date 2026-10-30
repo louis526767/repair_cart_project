@@ -24,3 +24,7 @@ python3 repair_cart.py
 ```bash
 python3 -m pytest
 ```
+
+## 工單功能
+
+使用 RepairOrder 類別建立工單，可新增維修項目、計算總價，並將工單標記為已完成。

@@ -1,3 +1,4 @@
+import pytest
 from repair_tools.repair_order import RepairOrder
 
 def test_repair_order_initial_state():
@@ -36,3 +37,14 @@ def test_repair_order_items_are_independent():
     first_order.add_item("機油", 450)
     assert second_order.items == []
     assert first_order.items == [{"item_name": "機油", "price": 450}]
+
+def test_repair_order_rejects_negative_price():
+    order = RepairOrder("R008", "ABC-912")
+    with pytest.raises(ValueError):
+        order.add_item("機油", -100)
+    assert order.items == []
+
+def test_repair_order_accepts_zero_price():
+    order = RepairOrder("R009", "ABC-123")
+    order.add_item("免費檢查", 0)
+    assert order.items == [{"item_name": "免費檢查", "price": 0}]

@@ -9,7 +9,10 @@ class RepairOrder:
         self.status = "已完成"
 
     def add_item(self, item_name, price):
-        self.items.append({"item_name": item_name, "price": price})
+        if price < 0:
+            raise ValueError("價格不能為負數")
+        else:
+            self.items.append({"item_name": item_name, "price": price})
 
     def calculate_total(self):
         total_price = 0

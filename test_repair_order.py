@@ -48,3 +48,10 @@ def test_repair_order_accepts_zero_price():
     order = RepairOrder("R009", "ABC-123")
     order.add_item("免費檢查", 0)
     assert order.items == [{"item_name": "免費檢查", "price": 0}]
+
+def test_illegal_item_and_keep_old_item():
+    order = RepairOrder("R10", "ABC-123")
+    order.add_item("機油", 450)
+    with pytest.raises(ValueError):
+        order.add_item("輪胎", -100)
+    assert order.items == [{"item_name": "機油", "price": 450}]

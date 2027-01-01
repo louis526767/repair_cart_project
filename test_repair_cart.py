@@ -1,3 +1,4 @@
+import pytest
 from repair_cart import calculate_total_price, update_repair_price, remove_repair_item
 
 def test_calculate_total_price():
@@ -53,3 +54,67 @@ def test_total_price_with_free_item():
     actual_price_review = calculate_total_price(review)
     expected_price_review = 450
     assert actual_price_review == expected_price_review
+
+def test_update_price_rejects_zero_index():
+    test_repair_cart = [
+        {"item_name": "輪胎",
+         "price": 1000},
+        {"item_name": "煞車皮",
+        "price": 600}
+    ]
+    with pytest.raises(ValueError):
+        update_repair_price(test_repair_cart, 0, 750)
+    assert test_repair_cart[1]["price"] == 600
+
+def test_update_price_rejects_negative_price():
+    test_repair_cart = [
+        {"item_name": "輪胎",
+        "price": 1000},
+        {"item_name": "煞車皮",
+        "price": 600}
+    ]
+
+    with pytest.raises(ValueError):
+        update_repair_price(test_repair_cart, 1, -1)
+    assert test_repair_cart[0]["price"] == 1000
+
+def test_remove_item_rejects_zero_index():
+    test_repair_cart = [
+        {"item_name": "輪胎",
+        "price": 1000},
+        {"item_name": "煞車皮",
+        "price": 600}
+    ]
+
+    with pytest.raises(ValueError):
+        remove_repair_item(test_repair_cart, 0)
+    assert len(test_repair_cart) == 2
+
+def test_update_price_rejects_too_large_index():
+    test_repair_cart = [
+        {"item_name": "輪胎",
+        "price": 1000},
+        {"item_name": "煞車皮",
+        "price": 600}
+    ]
+
+    with pytest.raises(ValueError):
+        update_repair_price(test_repair_cart, 3, 0)
+    assert test_repair_cart == [
+        {"item_name": "輪胎",
+        "price": 1000},
+        {"item_name": "煞車皮",
+        "price": 600}
+    ]
+
+def test_remove_item_rejects_too_large_index():
+    test_repair_cart = [
+    {"item_name": "輪胎",
+    "price": 1000},
+    {"item_name": "煞車皮",
+    "price": 600}
+    ]
+
+    with pytest.raises(ValueError):
+        remove_repair_item(test_repair_cart, 3)
+    assert len(test_repair_cart) == 2

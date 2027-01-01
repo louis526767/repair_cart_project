@@ -6,10 +6,18 @@ def calculate_total_price(repair_cart):
     return total_price
 
 def update_repair_price(repair_cart, update_choice, new_price):
-    repair_cart[update_choice - 1]["price"] = new_price
+    if not len(repair_cart) >= update_choice >= 1:
+        raise ValueError("請輸入正確編號")
+    elif new_price < 0:
+        raise ValueError("請輸入正確價格")
+    else:
+        repair_cart[update_choice - 1]["price"] = new_price
 
 def remove_repair_item(repair_cart, remove_choice):
-    repair_cart.pop(remove_choice - 1)
+    if not len(repair_cart) >= remove_choice >= 1:
+        raise ValueError("請輸入正確編號")
+    else:
+        repair_cart.pop(remove_choice - 1)
 
 def main():
 
